@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Billing System</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    table th, table td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+
+    table th {
+      background: #007bff;
+      color: white;
+    }
+
+    input {
+      width: 90%;
+      padding: 5px;
+    }
+
+    .btn {
+      background: #007bff;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background: #0056b3;
+    }
+
+    .total-box {
+      text-align: right;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    @media print {
+      .btn {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Billing System</h1>
+
+  <table id="billTable">
+    <thead>
+      <tr>
+        <th>Item Name</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><input type="text" placeholder="Item Name"></td>
+        <td><input type="number" value="1" min="1" class="qty"></td>
+        <td><input type="number" value="0" min="0" class="price"></td>
+        <td class="rowTotal">0</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button class="btn" onclick="addRow()">Add Item</button>
+  <button class="btn" onclick="calculateBill()">Calculate Total</button>
+  <button class="btn" onclick="window.print()">Print Bill</button>
+
+  <div class="total-box">
+    Grand Total: ₹ <span id="grandTotal">0</span>
+  </div>
+</div>
+
+<script>
+  function addRow() {
+    const table = document.querySelector("#billTable tbody");
+
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td><input type="text" placeholder="Item Name"></td>
+      <td><input type="number" value="1" min="1" class="qty"></td>
+      <td><input type="number" value="0" min="0" class="price"></td>
+      <td class="rowTotal">0</td>
+    `;
+
+    table.appendChild(row);
+  }
+
+  function calculateBill() {
+    const rows = document.querySelectorAll("#billTable tbody tr");
+    let grandTotal = 0;
+
+    rows.forEach(row => {
+      const qty = row.querySelector(".qty").value;
+      const price = row.querySelector(".price").value;
+
+      const total = qty * price;
+      row.querySelector(".rowTotal").innerText = total.toFixed(2);
+
+      grandTotal += total;
+    });
+
+    document.getElementById("grandTotal").innerText = grandTotal.toFixed(2);
+  }
+</script>
+
+</body>
+</html>
